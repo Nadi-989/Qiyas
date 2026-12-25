@@ -1,0 +1,17 @@
+Green synthesis of silver nanoparticles and their antibacterial activity
+doi 10.1016/j.demo.2024.00123
+Journal of Nanomaterials Research, 2024
+
+Abstract
+Silver nanoparticles (AgNPs) were synthesised by a green route using plant extract.
+Transmission electron microscopy showed a mean particle size of 18.4 nm.
+The hydrodynamic diameter measured by DLS was 46 nm.
+
+Materials and Methods
+Antibacterial activity was assessed by broth microdilution in Mueller-Hinton broth
+with an inoculum of 5e5 CFU/mL and an exposure time of 24 h.
+
+Results
+Escherichia coli ATCC 25922 showed a MIC of 32 µg/mL and an MBC of 64 µg/mL.
+Staphylococcus aureus ATCC 25923 showed a MIC of 64 µg/mL.
+Cytotoxicity against HaCaT cells gave an IC50 of 180 µg/mL.

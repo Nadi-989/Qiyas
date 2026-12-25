@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qiyas — قياس</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{
+  --navy:#15314f; --navy2:#5c7691; --line:#d7dee6; --bg:#f6f8fa;
+  --warn:#9a5b00; --warnbg:#fff6e6; --ok:#1d6b45; --okbg:#eaf6ef; --danger:#9b2c2c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic",system-ui,sans-serif;
+     background:var(--bg);color:#16202b;line-height:1.75;font-size:15px}
+header{background:var(--navy);color:#fff;padding:16px 22px}
+.brand{display:flex;align-items:center;gap:14px;max-width:1500px;margin:0 auto}
+.brand .mark{flex:0 0 auto}
+header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.4px;direction:ltr;text-align:right}
+header h1 .ar{font-size:17px;color:#b9c8d8;font-weight:400;margin-right:8px}
+header p{margin:4px 0 0;font-size:13px;color:#b9c8d8}
+nav{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);
+    padding:0 14px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;
+    font:inherit;font-size:14px;color:#5a6b7d;cursor:pointer}
+nav button.on{color:var(--navy);border-bottom-color:var(--navy);font-weight:700}
+main{padding:20px;max-width:1500px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.drop{border:2px dashed #b7c5d3;border-radius:10px;padding:34px 18px;text-align:center;
+      background:#fbfcfd;cursor:pointer;transition:.15s}
+.drop:hover,.drop.hot{border-color:var(--navy);background:#eef3f8}
+.drop b{display:block;font-size:16px;color:var(--navy);margin-bottom:5px}
+.drop span{font-size:13px;color:#6b7c8e}
+button.go{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:9px 20px;
+      font:inherit;font-size:14px;cursor:pointer}
+button.go:disabled{background:#9fb0c2;cursor:default}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:6px;
+      padding:8px 16px;font:inherit;font-size:13px;cursor:pointer}
+button.mini{border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 9px;
+      font:inherit;font-size:12px;cursor:pointer;color:#33465c}
+button.mini.acc{border-color:#9ad0b4;color:var(--ok)}
+button.mini.drp{border-color:#e0b4b4;color:var(--danger)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.log{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#0f1c2b;color:#cfe0f0;
+     border-radius:6px;padding:12px;max-height:230px;overflow:auto;white-space:pre-wrap;direction:ltr;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top}
+th{background:#eef2f6;color:var(--navy);font-weight:700;font-size:12px;white-space:nowrap;
+   position:sticky;top:0}
+.scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+td input,td select{font:inherit;font-size:12.5px;border:1px solid #e3e9ef;border-radius:4px;
+   padding:3px 5px;width:100%;min-width:70px;background:#fff}
+td input:focus,td select:focus{outline:2px solid #bcd3ea;border-color:var(--navy)}
+.ev{font-size:12px;color:#53647a;max-width:330px;line-height:1.6}
+.flag{display:inline-block;background:var(--warnbg);color:var(--warn);border:1px solid #f0dcb8;
+      border-radius:4px;padding:1px 6px;font-size:11px;margin:1px 2px 1px 0;direction:ltr}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.rev{background:var(--warnbg);color:var(--warn)}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-width:120px}
+.stat b{display:block;font-size:24px;color:var(--navy);line-height:1.3}
+.stat span{font-size:12px;color:#6b7c8e}
+.bar{height:9px;background:#e8eef4;border-radius:5px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--navy)}
+.muted{color:#6b7c8e;font-size:13px}
+.note{background:#eef3f8;border-right:3px solid var(--navy);padding:10px 13px;border-radius:5px;
+      font-size:13px;color:#2c3e52;margin-top:12px}
+.err{background:#fdeeee;border-right:3px solid var(--danger);color:#7a2222;padding:10px 13px;
+     border-radius:5px;font-size:13px;margin-top:10px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="21.5" stroke="#8fa8c2" stroke-width="1"/>
+      <circle cx="24" cy="24" r="6" fill="#fff"/>
+      <circle cx="24" cy="10.2" r="3.1" fill="#dbe6f2"/><circle cx="36" cy="17.1" r="3.1" fill="#dbe6f2"/>
+      <circle cx="36" cy="30.9" r="3.1" fill="#dbe6f2"/><circle cx="24" cy="37.8" r="3.1" fill="#dbe6f2"/>
+      <circle cx="12" cy="30.9" r="3.1" fill="#dbe6f2"/><circle cx="12" cy="17.1" r="3.1" fill="#dbe6f2"/>
+      <path d="M24 10.2 36 17.1 36 30.9 24 37.8 12 30.9 12 17.1Z" stroke="#8fa8c2" stroke-width="0.9"/>
+    </svg>
+    <div>
+      <h1>Qiyas <span class="ar">قياس</span></h1>
+      <p>أرقامٌ قابلة للمقارنة من أوراق الجسيمات النانوية — تُقرأ في متصفّحك، وتراجعها أنت</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button data-p="up" class="on">رفع الأوراق</button>
+  <button data-p="rev">المراجعة <span id="nrev"></span></button>
+  <button data-p="rep">التقرير</button>
+  <button data-p="about">كيف يعمل</button>
+</nav>
+
+<main>
+
+<section class="panel on" id="p-up">
+  <div class="card" id="modecard">
+    <h2>٠ — طريقة الاستخراج</h2>
+    <div class="row" style="gap:18px">
+      <label><input type="radio" name="mode" value="rules" checked> <b>بلا مفتاح</b>
+        <span class="muted">— مستخرج بقواعد نصّية، مجّاني تماماً ويعمل دون اتصال</span></label>
+      <label><input type="radio" name="mode" value="ai"> <b>بنموذج لغوي</b>
+        <span class="muted">— أدقّ بكثير، يحتاج مفتاح واجهةٍ برمجية تملكه أنت</span></label>
+    </div>
+    <div id="keybox" class="hide" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
+      <p class="muted" style="margin:0 0 10px">
+        الصفحة تتصل بمزوّد النموذج من متصفّحك مباشرةً بمفتاحك أنت. المفتاح يُحفظ في متصفّحك وحده —
+        ولا خادم لهذه الصفحة أصلاً، فلا جهة تطّلع عليه. المزوّد المدعوم حالياً واجهة Anthropic،
+        وأيّ واجهةٍ متوافقة معها تعمل بتغيير العنوان في الكود.
+      </p>
+      <div class="row">
+        <input type="password" id="key" placeholder="sk-ant-..." autocomplete="off"
+          style="flex:1;min-width:240px;font:inherit;font-size:13px;padding:8px 10px;
+                 border:1px solid var(--line);border-radius:6px;direction:ltr;text-align:left">
+        <button class="go" id="savekey">احفظ</button>
+        <button class="ghost" id="forgetkey">انسَ</button>
+        <span id="keystate" class="muted"></span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="muted">معرّف النموذج:
+          <input id="model" list="models" value="claude-sonnet-5-6" spellcheck="false"
+            style="font:inherit;font-size:13px;padding:5px 8px;min-width:230px;direction:ltr;
+                   text-align:left;border:1px solid var(--line);border-radius:5px">
+          <datalist id="models">
+            <option value="claude-sonnet-5-6"></option>
+            <option value="claude-opus-5"></option>
+            <option value="claude-haiku-5-5"></option>
+          </datalist>
+        </label>
+        <span class="muted" style="font-size:12px">أيّ معرّفٍ يقبله مزوّدك</span>
+      </div>
+    </div>
+    <div class="note" style="margin-top:12px">
+      المستخرج بلا مفتاح يلتقط الأنماط الواضحة: الحجم وتقنيته، والكائن، ونوع الاختبار، والقيمة ووحدتها،
+      وجهد زيتا، واللقاح، والزمن. ويترك ما لم يجده <b>unknown</b> ويضع ثقةً منخفضة — فكلّ صفٍّ يمرّ عليك
+      في المراجعة. أمّا التحقّق والأعلام وحساب مؤشّر الانتقائية والتصدير، فتعمل كلّها بلا مفتاح.
+    </div>
+  </div>
+  <div class="card">
+    <h2>١ — اختر الأوراق</h2>
+    <div class="drop" id="drop">
+      <b>اسحب ملفات PDF هنا، أو اضغط للاختيار</b>
+      <span>تُقرأ الأوراق داخل متصفّحك. الملف نفسه لا يُرفع إلى أيّ خادم.</span>
+      <input type="file" id="file" multiple accept=".pdf,.txt" class="hide">
+    </div>
+    <div id="picked" class="muted" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="go" id="run" disabled>ابدأ الاستخراج</button>
+      <button class="ghost" id="demo">جرّب على ورقة تجريبية</button>
+    </div>
+    <div id="err" class="err hide"></div>
+  </div>
+  <div class="card" id="logcard" style="display:none">
+    <h2>السجلّ</h2>
+    <div class="log" id="log"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-rev">
+  <div class="card">
+    <h2>٢ — المراجعة البشرية</h2>
+    <p class="muted" style="margin:0 0 12px">
+      كلّ صفّ مَعلَّم يحتاج قرارك. اقرأ عمود <b>الشاهد</b> — وهو الجملة الحرفية من الورقة —
+      وصحّح أيّ خلية خاطئة، ثمّ <b>اقبل</b> أو <b>احذف</b>. لا شيء يدخل البيانات النظيفة بكلمة النموذج وحده.
+    </p>
+    <div class="row" style="margin-bottom:12px">
+      <button class="ghost" id="exp">تصدير CSV (المراجَع فقط)</button>
+      <button class="ghost" id="expall">تصدير الكلّ</button>
+      <label class="muted"><input type="checkbox" id="onlyflag" checked> المَعلَّم فقط</label>
+      <button class="mini drp" id="clear" style="margin-right:auto">مسح القاعدة</button>
+    </div>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+</section>
+
+<section class="panel" id="p-rep">
+  <div class="card"><h2>٣ — حالة القاعدة</h2><div class="stat" id="stats"></div></div>
+  <div class="card">
+    <h2>أكثر النواقص شيوعاً في الأوراق</h2>
+    <p class="muted" style="margin:0 0 10px">
+      هذه ليست أخطاء استخراج، بل نواقص في الأوراق المنشورة نفسها. نسبتها رقمٌ يستحقّ النشر.
+    </p>
+    <div id="flags"></div>
+  </div>
+  <div class="card"><h2>تقنية قياس الحجم</h2><div id="techs"></div></div>
+  <div class="card"><h2>الكائنات</h2><div id="orgs"></div></div>
+</section>
+
+<section class="panel" id="p-about">
+  <div class="card">
+    <h2>ماذا يفعل Qiyas</h2>
+    <p>يقرأ ورقةً علمية، ويملأ بها استمارةً ثابتة من ثلاثين حقلاً: المادة، وطريقة التخليق، والحجم
+    <i>مع تقنية قياسه وترجيحه</i>، وجهد زيتا <i>مع وسطه</i>، والكائن وسلالته، ونوع الاختبار،
+    وكثافة اللقاح، وزمن التعرّض، والنتيجة ووحدتها، والسمّية على الخلايا البشرية.</p>
+    <p>ثمّ يوحّد الوحدات — فيردّ الميكرومولار إلى ميكروغرام لكلّ مليلتر حين تكون الكتلة المولية
+    معروفة — ويحسب <b>مؤشّر الانتقائية</b>، ويفحص كلّ رقمٍ ضدّ مداه الفيزيائي المعقول.</p>
+    <h2 style="margin-top:18px">الأعلام</h2>
+    <table style="font-size:13px">
+      <tr><td><span class="flag">size_without_technique</span></td><td>ذُكر الحجم بلا ذكر الجهاز</td></tr>
+      <tr><td><span class="flag">dls_without_weighting</span></td><td>قياس DLS بلا ترجيح: بالعدد أم بالشدّة</td></tr>
+      <tr><td><span class="flag">size_medium_unstated</span></td><td>قيس في الماء أم في وسط الاستزراع</td></tr>
+      <tr><td><span class="flag">zeta_medium_unstated</span></td><td>جهد زيتا في الماء ينهار في الوسط المالح</td></tr>
+      <tr><td><span class="flag">mic_without_inoculum</span></td><td>القيمة المثبّطة تتغيّر بكثافة اللقاح</td></tr>
+      <tr><td><span class="flag">agar_diffusion_not_quantitative</span></td><td>الانتشار في الأغار يقيس الانتشار لا القتل</td></tr>
+      <tr><td><span class="flag">molar_unit_unconvertible</span></td><td>تركيزٌ مولاري وكتلةٌ مولية غير معروفة</td></tr>
+      <tr><td><span class="flag">gram_mismatch</span></td><td>تصنيف غرام يخالف المعروف عن الكائن</td></tr>
+      <tr><td><span class="flag">out_of_range</span></td><td>رقم خارج المدى الفيزيائي</td></tr>
+      <tr><td><span class="flag">no_evidence</span></td><td>بلا جملة داعمة — يُرفض</td></tr>
+    </table>
+    <div class="note">
+      النموذج ممنوع من التخمين: إن لم تذكر الورقة قيمةً، يكتب <b>unknown</b>، وهذا هو السلوك الصحيح.
+      وكلّ صفٍّ يحمل الجملة الحرفية التي جاء منها، لتتحقّق منها بنفسك.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ---------------------------------------------------------------- schema */
+const ENUMS={
+ synthesis_method:["chemical_reduction","green","sol_gel","microfluidic","hydrothermal","commercial","other","unknown"],
+ size_unit:["nm","um"],
+ size_technique:["TEM","SEM","DLS","XRD","NTA","AFM","SAXS","unknown"],
+ size_weighting:["number","intensity","volume","unknown"],
+ size_medium:["water","buffer","broth","dry","unknown"],
+ zeta_medium:["water","buffer","broth","unknown"],
+ gram:["positive","negative","unknown"],
+ resistant:["yes","no","unknown"],
+ assay:["MIC","MBC","time_kill","agar_diffusion","percent_reduction","other"],
+ outcome_unit:["ug_per_mL","mg_per_L","mM","uM","mm_zone","log_reduction","percent","unknown"],
+ ic50_unit:["ug_per_mL","mg_per_L","uM","unknown"]
+};
+const FIELDS=[
+ ["doi","str"],["title","str"],["year","num"],
+ ["material","str"],["synthesis_method","enum"],["capping_agent","str"],
+ ["size_value","num"],["size_unit","enum"],["size_technique","enum"],
+ ["size_weighting","enum"],["size_medium","enum"],["pdi","num"],
+ ["zeta_value","num"],["zeta_medium","enum"],
+ ["organism","str"],["gram","enum"],["strain_id","str"],["resistant","enum"],
+ ["assay","enum"],["medium","str"],["inoculum_cfu_ml","num"],["exposure_time_h","num"],
+ ["outcome_value","num"],["outcome_unit","enum"],
+ ["cell_line","str"],["ic50_value","num"],["ic50_unit","enum"],
+ ["evidence","str"],["source_location","str"],["confidence","num"]
+];
+const REQUIRED=["doi","material","organism","assay","outcome_value","outcome_unit","evidence"];
+const MOLAR={Ag:107.87,Au:196.97,Cu:63.55,CuO:79.55,ZnO:81.38,TiO2:79.87,Fe3O4:231.53,
+             Fe2O3:159.69,MgO:40.30,Al2O3:101.96,SiO2:60.08,CeO2:172.11,NiO:74.69};
+const GRAMOF={escherichia:"negative",pseudomonas:"negative",klebsiella:"negative",
+ salmonella:"negative",acinetobacter:"negative",proteus:"negative",
+ staphylococcus:"positive",bacillus:"positive",streptococcus:"positive",
+ enterococcus:"positive",listeria:"positive",micrococcus:"positive"};
+const RANGES={size_nm:[0.5,1000],pdi:[0,1],zeta:[-80,80],time_h:[0.05,168],
+ mic:[0.01,20000],zone:[1,60],log:[0,12],percent:[0,100]};
+
+const AR={doi:"DOI",title:"العنوان",year:"السنة",material:"المادة",
+ synthesis_method:"طريقة التخليق",capping_agent:"المثبّت",size_value:"الحجم",
+ size_unit:"وحدة الحجم",size_technique:"تقنية القياس",size_weighting:"الترجيح",
+ size_medium:"وسط القياس",pdi:"PDI",zeta_value:"جهد زيتا",zeta_medium:"وسط زيتا",
+ organism:"الكائن",gram:"غرام",strain_id:"السلالة",resistant:"مقاوم",assay:"الاختبار",
+ medium:"الوسط",inoculum_cfu_ml:"اللقاح CFU/mL",exposure_time_h:"الزمن (س)",
+ outcome_value:"النتيجة",outcome_unit:"الوحدة",cell_line:"خطّ الخلايا",
+ ic50_value:"IC50",ic50_unit:"وحدة IC50",evidence:"الشاهد",source_location:"الموضع",
+ confidence:"الثقة",outcome_ug:"النتيجة µg/mL",si:"مؤشّر الانتقائية",size_nm:"الحجم (nm)"};
+
+/* ------------------------------------------------------------ validation */
+const num=v=>{if(v===null||v===undefined||v==="")return null;const f=parseFloat(v);return isNaN(f)?null:f;};
+function toUg(v,u,mat){
+  v=num(v); if(v===null||!u||u==="unknown")return[null,""];
+  if(u==="ug_per_mL"||u==="mg_per_L")return[v,""];
+  const m=MOLAR[(mat||"").trim()];
+  if(u==="mM")return m?[v*m,"من mM بكتلة مولية "+m]:[null,"تعذّر التحويل: الكتلة المولية لـ"+mat+" غير معروفة"];
+  if(u==="uM")return m?[v*m/1000,"من µM بكتلة مولية "+m]:[null,"تعذّر التحويل: الكتلة المولية لـ"+mat+" غير معروفة"];
+  return[null,""];
+}
+function normalise(raw){
+  const r={}; FIELDS.forEach(([k])=>r[k]=raw[k]===undefined?null:raw[k]);
+  let sv=num(r.size_value);
+  if(sv!==null&&r.size_unit==="um"){sv*=1000;r.size_unit="nm";}
+  r.size_nm=sv;
+  let[c,n1]=["",""];
+  if(["ug_per_mL","mg_per_L","mM","uM"].includes(r.outcome_unit))
+    [c,n1]=toUg(r.outcome_value,r.outcome_unit,r.material); else c=null;
+  r.outcome_ug=c; r.conv=n1;
+  let ic=null;
+  if(["ug_per_mL","mg_per_L","uM"].includes(r.ic50_unit)) ic=toUg(r.ic50_value,r.ic50_unit,r.material)[0];
+  r.ic50_ug=ic;
+  r.si=(ic&&c)?Math.round(ic/c*100)/100:null;
+  ["pdi","zeta_value","exposure_time_h","inoculum_cfu_ml","outcome_value","ic50_value","confidence","year"]
+    .forEach(k=>r[k]=num(r[k]));
+  FIELDS.forEach(([k,t])=>{if(t==="str"&&r[k]===null)r[k]="";});
+  return r;
+}
+function flagsOf(r){
+  const f=[];
+  REQUIRED.forEach(k=>{if(r[k]===null||r[k]===""||r[k]==="unknown")f.push("missing:"+k);});
+  for(const k in ENUMS){const v=r[k];if(v!==null&&v!==""&&!ENUMS[k].includes(v))f.push("bad_enum:"+k);}
+  if(r.size_nm!==null){
+    if(!r.size_technique||r.size_technique==="unknown")f.push("size_without_technique");
+    if(r.size_technique==="DLS"&&(!r.size_weighting||r.size_weighting==="unknown"))f.push("dls_without_weighting");
+    if(!r.size_medium||r.size_medium==="unknown")f.push("size_medium_unstated");
+  }
+  if(r.zeta_value!==null&&(!r.zeta_medium||r.zeta_medium==="unknown"))f.push("zeta_medium_unstated");
+  if(["MIC","MBC"].includes(r.assay)&&r.inoculum_cfu_ml===null)f.push("mic_without_inoculum");
+  if(r.assay==="agar_diffusion")f.push("agar_diffusion_not_quantitative");
+  if(r.exposure_time_h===null&&["time_kill","percent_reduction"].includes(r.assay))f.push("kinetic_assay_without_time");
+  if(["mM","uM"].includes(r.outcome_unit)&&r.outcome_ug===null)f.push("molar_unit_unconvertible");
+  const rng=(v,k,lbl)=>{if(v===null)return;const[a,b]=RANGES[k];if(v<a||v>b)f.push("out_of_range:"+lbl);};
+  rng(r.size_nm,"size_nm","size");rng(r.pdi,"pdi","pdi");rng(r.zeta_value,"zeta","zeta");
+  rng(r.exposure_time_h,"time_h","time");
+  if(["MIC","MBC"].includes(r.assay))rng(r.outcome_ug,"mic","mic");
+  if(r.outcome_unit==="mm_zone")rng(r.outcome_value,"zone","zone");
+  if(r.outcome_unit==="log_reduction")rng(r.outcome_value,"log","log");
+  if(r.outcome_unit==="percent")rng(r.outcome_value,"percent","percent");
+  const g=GRAMOF[(r.organism||"").trim().split(" ")[0].toLowerCase()];
+  if(g&&["positive","negative"].includes(r.gram)&&r.gram!==g)f.push("gram_mismatch");
+  if(!(r.evidence||"").trim())f.push("no_evidence");
+  if(r.confidence!==null&&r.confidence<0.6)f.push("low_confidence");
+  return f;
+}
+function process(rows,src){
+  return rows.map(raw=>{const r=normalise(raw);r.flags=flagsOf(r);
+    r.needs_review=r.flags.length>0;r.reviewed=false;r.source=src;
+    r.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);return r;});
+}
+
+/* --------------------------------------------------------------- prompt */
+function schemaText(){
+  return FIELDS.map(([k,t])=>ENUMS[k]?`  "${k}": one of [${ENUMS[k].join(", ")}]`
+    :`  "${k}": ${t==="num"?"number or null":"string"}`).join("\n");
+}
+const SYS=`You extract structured records from nanoparticle antibacterial papers.
+Return ONLY a JSON array. Each element is ONE experimental result: one material
+tested against one bacterial strain in one assay. Three materials against two
+strains yields six rows.
+
+Keys, exactly these:
+${schemaText()}
+
+HARD RULES
+1. Never infer, average or convert. Copy what the paper states.
+2. If the paper does not state a value use null for numbers, "unknown" for the
+   listed enums and "" for free text. Leaving it unknown is CORRECT.
+3. "evidence" must be a VERBATIM substring of the text given to you: the sentence
+   or table line the numbers came from. Never paraphrase.
+4. size_technique and size_weighting are the point of this dataset. If the paper
+   says "particle size was 20 nm" without naming the instrument, set
+   size_technique to "unknown". Do NOT assume TEM.
+5. confidence: 1.0 only when every field of the row is explicitly stated.
+6. Output the JSON array only. No prose, no code fences.`;
+
+/* ------------------------------------------------------------- pdf text */
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+async function pdfText(file){
+  const buf=await file.arrayBuffer();
+  const doc=await pdfjsLib.getDocument({data:buf}).promise;
+  const pages=[];
+  for(let i=1;i<=doc.numPages;i++){
+    const pg=await doc.getPage(i);
+    const tc=await pg.getTextContent();
+    pages.push([i,tc.items.map(x=>x.str).join(" ")]);
+  }
+  return pages;
+}
+const KEEP=/(abstract|materials?\s+and\s+methods|method|experimental|result|discussion|characteri[sz]ation|antibacterial|antimicrobial|cytotox|table|figure|conclusion)/gi;
+const HOT=/\b(MIC|MBC|CFU|µg\/mL|ug\/mL|nm)\b/gi;
+function relevant(pages,budget=55000){
+  const s=pages.map(([n,t])=>{
+    t=t.replace(/\u00ad/g,"").replace(/[ \t]+/g," ").trim();
+    return[( (t.match(KEEP)||[]).length )+2*((t.match(HOT)||[]).length),n,t];
+  }).sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
+  const out=[];let tot=0;
+  for(const[sc,n,t]of s){if(tot+t.length>budget&&out.length)break;out.push([n,t]);tot+=t.length;}
+  out.sort((a,b)=>a[0]-b[0]);
+  return out.map(([n,t])=>`[page ${n}]\n${t}`).join("\n\n");
+}
+
+/* --------------------------------------------------------------- state */
+let ROWS=[], FILES=[];
+const KEYKEY="qiyas_key_v1";
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;
+  if(txt!==undefined)e.textContent=txt;return e;};
+function logline(s){const L=$("#log");$("#logcard").style.display="block";
+  L.textContent+=s+"\n";L.scrollTop=L.scrollHeight;}
+function showErr(m){const e=$("#err");e.textContent=m;e.classList.remove("hide");}
+function hideErr(){$("#err").classList.add("hide");}
+
+/* --------------------------------------------------------------- store */
+const LSKEY="qiyas_rows_v1";
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LSKEY)||"[]")}catch(e){return[]}}
+function saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(ROWS))}catch(e){}}
+function persist(r){saveLocal();}
+function persistAll(){saveLocal();}
+function removeRow(id){ROWS=ROWS.filter(x=>x.id!==id);saveLocal();}
+
+/* ----------------------------------------------------------------- run */
+const RX={
+  doi:/\b10\.\d{4,9}\/[^\s"<>]+/i,
+  year:/\b(19|20)\d{2}\b/,
+  mat:/\b(ZnO|CuO|Cu2O|TiO2|Fe3O4|Fe2O3|MgO|Al2O3|SiO2|CeO2|NiO|Ag|Au|Cu)(?:NPs?|\b)/,
+  size:/(\d+(?:\.\d+)?)\s*(?:±\s*\d+(?:\.\d+)?\s*)?(nm|nanomet)/i,
+  tech:/\b(TEM|HR-?TEM|SEM|FE-?SEM|DLS|XRD|NTA|AFM|SAXS)\b/i,
+  zeta:/zeta[^.\n]{0,40}?(-?\d+(?:\.\d+)?)\s*mV/i,
+  inoc:/(\d(?:\.\d+)?)\s*(?:x|×)\s*10\s*\^?\s*(\d)\s*(?:CFU|cfu)/,
+  time:/(\d+(?:\.\d+)?)\s*(?:h|hr|hours|hour)\b/i,
+  ic50:/IC\s*50[^.\n]{0,60}?(\d+(?:\.\d+)?)\s*(µg\/mL|ug\/mL|mg\/L|µM|uM)/i,
+  cell:/\b(HaCaT|HEK-?293|HeLa|L929|MCF-?7|A549|NIH-?3T3|Vero|HDF)\b/i,
+  syn:/\b(green|biosynthes|chemical reduction|sol[-\s]?gel|hydrothermal|microfluidic)/i
+};
+const SPECIES=/\b(Escherichia coli|Staphylococcus aureus|Pseudomonas aeruginosa|Bacillus subtilis|Klebsiella pneumoniae|Salmonella \w+|Enterococcus \w+|Listeria \w+|Acinetobacter \w+|Streptococcus \w+|Proteus \w+|Candida \w+)\b/g;
+function nearest(text,idx,rx,win){
+  const a=Math.max(0,idx-win),b=Math.min(text.length,idx+win);
+  const m=text.slice(a,b).match(rx); return m?m[1]||m[0]:null;
+}
+const MATNAME=[[/\bsilver\b/i,"Ag"],[/\bgold\b/i,"Au"],[/\bzinc\s*oxide\b/i,"ZnO"],
+ [/\bcopper\s*oxide\b/i,"CuO"],[/\bcopper\b/i,"Cu"],[/\btitanium\s*dioxide\b/i,"TiO2"],
+ [/\biron\s*oxide\b/i,"Fe3O4"],[/\bmagnesium\s*oxide\b/i,"MgO"],
+ [/\bcerium\s*oxide\b/i,"CeO2"],[/\bsilica\b/i,"SiO2"],[/\bnickel\s*oxide\b/i,"NiO"]];
+function findMaterial(text){
+  const m=text.match(RX.mat); if(m)return m[1];
+  for(const[rx,sym]of MATNAME) if(rx.test(text))return sym;
+  return "";
+}
+function speciesNear(text,idx,len){
+  SPECIES.lastIndex=0;
+  let best="",bestD=1e9;
+  let m;
+  while((m=SPECIES.exec(text))!==null){
+    const d = m.index<=idx ? idx-m.index : (m.index-(idx+len))+400; // prefer before
+    if(m.index<=idx+len+120 && d<bestD && d<900){bestD=d;best=m[1];}
+  }
+  return best;
+}
+function rulesExtract(text){
+  const rows=[];
+  const doi=(text.match(RX.doi)||[""])[0].replace(/[.,;]$/,"");
+  const yr=(text.match(RX.year)||[null])[0];
+  const mat=findMaterial(text);
+  const sm=text.match(RX.size);
+  const tech=sm?nearest(text,sm.index,RX.tech,220):null;
+  const sz=sm?parseFloat(sm[1]):null;
+  const zm=text.match(RX.zeta);
+  const im=text.match(RX.inoc);
+  const inoc=im?parseFloat(im[1])*Math.pow(10,parseInt(im[2],10)):null;
+  const icm=text.match(RX.ic50);
+  const cell=(text.match(RX.cell)||[""])[0];
+  const synm=text.match(RX.syn);
+  const syn=synm?(/green|biosynthes/i.test(synm[0])?"green":
+      /chemical/i.test(synm[0])?"chemical_reduction":
+      /sol/i.test(synm[0])?"sol_gel":
+      /hydro/i.test(synm[0])?"hydrothermal":"microfluidic"):"unknown";
+  const NEG=/^(Escherichia|Pseudomonas|Klebsiella|Salmonella|Acinetobacter|Proteus)/;
+  const seen=new Set();
+  const pat=/\b(MIC|MBC|minimum inhibitory concentration|minimum bactericidal concentration|zone of inhibition|log reduction)\b[^.\n]{0,90}?(\d+(?:\.\d+)?)\s*(µg\/mL|ug\/mL|mg\/L|µM|uM|mM|mm)\b/gi;
+  let m;
+  while((m=pat.exec(text))!==null){
+    const sent=text.slice(Math.max(0,m.index-260),Math.min(text.length,m.index+m[0].length+60));
+    const org=speciesNear(text,m.index,m[0].length);
+    const kind=/MBC|bactericidal/i.test(m[1])?"MBC":
+               /zone/i.test(m[1])?"agar_diffusion":
+               /log reduction/i.test(m[1])?"percent_reduction":"MIC";
+    const u=m[3].toLowerCase();
+    const unit=u==="mm"?"mm_zone":(u==="mg/l"?"mg_per_L":
+               (u==="mm"?"mM":(u==="um"||u==="µm"?"uM":"ug_per_mL")));
+    const key=org+"|"+kind+"|"+m[2];
+    if(seen.has(key))continue; seen.add(key);
+    const tm=sent.match(RX.time);
+    rows.push({doi:doi,title:"",year:yr?parseInt(yr,10):null,
+      material:mat,synthesis_method:syn,capping_agent:"",
+      size_value:sz,size_unit:"nm",
+      size_technique:tech?tech.toUpperCase().replace("HRTEM","TEM").replace("FESEM","SEM"):"unknown",
+      size_weighting:"unknown",size_medium:"unknown",pdi:null,
+      zeta_value:zm?parseFloat(zm[1]):null,zeta_medium:"unknown",
+      organism:org,gram:org?(NEG.test(org)?"negative":"positive"):"unknown",
+      strain_id:(sent.match(/\bATCC\s*\d+/i)||[""])[0],resistant:"unknown",
+      assay:kind,medium:(sent.match(/\b(Mueller-?Hinton|MHB|LB|TSB|NB)\b/i)||[""])[0],
+      inoculum_cfu_ml:inoc,exposure_time_h:tm?parseFloat(tm[1]):null,
+      outcome_value:parseFloat(m[2]),outcome_unit:unit,
+      cell_line:cell,ic50_value:icm?parseFloat(icm[1]):null,
+      ic50_unit:icm?(/mg/i.test(icm[2])?"mg_per_L":(/M$/i.test(icm[2])?"uM":"ug_per_mL")):"unknown",
+      evidence:sent.replace(/\s+/g," ").trim(),
+      source_location:"rules",confidence:0.35});
+  }
+  return rows;
+}
+async function aiExtract(text){
+  const key=localStorage.getItem(KEYKEY)||"";
+  if(!key)throw new Error("ضع مفتاحك أولاً، أو اختر الوضع بلا مفتاح.");
+  const body={model:document.querySelector("#model").value,max_tokens:8000,system:SYS,
+    messages:[{role:"user",content:"Paper text:\n<<<PAPER\n"+text+"\nPAPER\n\nReturn the JSON array."}]};
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",
+    headers:{"content-type":"application/json","x-api-key":key,
+      "anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify(body)});
+  if(!res.ok){
+    let d="";try{d=(await res.json()).error.message}catch(e){d=res.status+" "+res.statusText}
+    if(res.status===401)throw new Error("المفتاح مرفوض — تأكّد منه.");
+    if(res.status===429)throw new Error("بلغتَ حدّ الاستخدام. انتظر قليلاً.");
+    throw new Error(d);
+  }
+  const j=await res.json();
+  let t=(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("").trim();
+  t=t.replace(/^```(?:json)?/,"").replace(/```$/,"").trim();
+  try{const v=JSON.parse(t);return Array.isArray(v)?v:(v.records||[]);}catch(e){}
+  const a=t.indexOf("["),b=t.lastIndexOf("]");
+  if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}
+  throw new Error("تعذّر قراءة ردّ النموذج كـ JSON.");
+}
+async function extractOne(text){
+  const mode=document.querySelector('input[name="mode"]:checked').value;
+  return mode==="ai"?await aiExtract(text):rulesExtract(text);
+}
+async function runAll(){
+  hideErr();
+  if(!FILES.length)return;
+  $("#run").disabled=true;$("#demo").disabled=true;
+  let added=0;
+  for(let i=0;i<FILES.length;i++){
+    const f=FILES[i];
+    logline(`[${i+1}/${FILES.length}] ${f.name}`);
+    try{
+      let text;
+      if(f.__demo){text=f.__demo;}
+      else if(/\.txt$/i.test(f.name)){text=await f.text();}
+      else{const pg=await pdfText(f);text=relevant(pg);}
+      if(!text.trim()){logline("      لا نصّ مستخرج (ورقة ممسوحة ضوئياً؟) — تُخطّى");continue;}
+      logline(`      ${text.length} حرف -> النموذج…`);
+      const raw=await extractOne(text);
+      const rows=process(raw,f.name);
+      ROWS=ROWS.concat(rows);
+      persistAll();
+      const fl=rows.filter(r=>r.needs_review).length;
+      logline(`      ${rows.length} سجلّ، ${fl} مَعلَّم للمراجعة`);
+      added+=rows.length;
+    }catch(e){
+      logline("      خطأ: "+(e&&e.message?e.message:e));
+      if(e&&e.code==="not_granted")showErr("النموذج غير متاح في هذا العرض — افتح الصفحة من حسابك.");
+      else if(e&&e.code==="rate_limited")showErr("بلغتَ حدّ الاستخدام. انتظر قليلاً ثمّ أعد المحاولة.");
+    }
+  }
+  logline(`\nأُضيف ${added} سجلّ.`);
+  $("#run").disabled=false;$("#demo").disabled=false;
+  renderAll();
+}
+
+/* -------------------------------------------------------------- render */
+const COLS=["flags","evidence","material","organism","gram","assay","outcome_value",
+ "outcome_unit","outcome_ug","size_nm","size_technique","size_weighting","size_medium",
+ "inoculum_cfu_ml","exposure_time_h","si","confidence"];
+function cellEditor(r,k){
+  if(ENUMS[k]){
+    const s=el("select");
+    ENUMS[k].concat(r[k]&&!ENUMS[k].includes(r[k])?[r[k]]:[]).forEach(o=>{
+      const op=el("option",null,o);op.value=o;if(r[k]===o)op.selected=true;s.appendChild(op);});
+    s.onchange=()=>{r[k]=s.value;recompute(r);};
+    return s;
+  }
+  const inp=el("input");
+  inp.value=r[k]===null||r[k]===undefined?"":String(r[k]);
+  inp.onchange=()=>{r[k]=inp.value===""?null:inp.value;recompute(r);};
+  return inp;
+}
+function recompute(r){
+  const keep={id:r.id,source:r.source,reviewed:r.reviewed};
+  const n=normalise(r);Object.assign(r,n,keep);
+  r.flags=flagsOf(r);r.needs_review=r.flags.length>0;
+  persist(r);renderTable();renderReport();
+}
+function renderTable(){
+  const t=$("#tbl");t.textContent="";
+  const only=$("#onlyflag").checked;
+  const rows=ROWS.filter(r=>!only||(r.needs_review&&!r.reviewed));
+  const thead=el("thead"),tr=el("tr");
+  tr.appendChild(el("th",null,"الحالة"));
+  COLS.forEach(k=>tr.appendChild(el("th",null,AR[k]||k)));
+  tr.appendChild(el("th",null,"القرار"));
+  thead.appendChild(tr);t.appendChild(thead);
+  const tb=el("tbody");
+  if(!rows.length){
+    const e=el("tr"),td=el("td",null,ROWS.length?"لا صفوف مطابقة.":"لا بيانات بعد — ارفع ورقةً أولاً.");
+    td.colSpan=COLS.length+2;td.style.textAlign="center";td.style.padding="28px";
+    td.style.color="#6b7c8e";e.appendChild(td);tb.appendChild(e);
+  }
+  rows.forEach(r=>{
+    const tr=el("tr");
+    const st=el("td");
+    st.appendChild(el("span",r.reviewed?"pill ok":(r.needs_review?"pill rev":"pill ok"),
+      r.reviewed?"مراجَع":(r.needs_review?"يحتاج مراجعة":"نظيف")));
+    tr.appendChild(st);
+    COLS.forEach(k=>{
+      const td=el("td");
+      if(k==="flags"){r.flags.forEach(f=>td.appendChild(el("span","flag",f)));}
+      else if(k==="evidence"){td.className="ev";td.textContent=r.evidence||"—";}
+      else if(["outcome_ug","si","size_nm"].includes(k)){
+        td.textContent=r[k]===null||r[k]===undefined?"—":r[k];
+        td.style.color="#33465c";td.style.fontWeight="600";
+      } else td.appendChild(cellEditor(r,k));
+      tr.appendChild(td);
+    });
+    const act=el("td");
+    const a=el("button","mini acc","اقبل"),d=el("button","mini drp","احذف");
+    a.onclick=()=>{r.reviewed=true;persist(r);renderTable();renderReport();};
+    d.onclick=()=>{removeRow(r.id);renderTable();renderReport();};
+    act.appendChild(a);act.appendChild(document.createTextNode(" "));act.appendChild(d);
+    tr.appendChild(act);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  const need=ROWS.filter(r=>r.needs_review&&!r.reviewed).length;
+  $("#nrev").textContent=need?"("+need+")":"";
+}
+function barList(target,pairs,total){
+  const box=$(target);box.textContent="";
+  if(!pairs.length){box.appendChild(el("p","muted","لا بيانات بعد."));return;}
+  pairs.forEach(([k,v])=>{
+    const w=el("div");w.style.marginBottom="9px";
+    const top=el("div");top.style.display="flex";top.style.justifyContent="space-between";
+    top.style.fontSize="13px";
+    const L=el("span",null,k);L.style.direction="ltr";
+    top.appendChild(L);
+    top.appendChild(el("span",null,v+(total?"  ("+Math.round(v/total*100)+"%)":"")));
+    const bar=el("div","bar"),fill=el("i");fill.style.width=(total?v/total*100:0)+"%";
+    bar.appendChild(fill);w.appendChild(top);w.appendChild(bar);box.appendChild(w);
+  });
+}
+function renderReport(){
+  const n=ROWS.length,need=ROWS.filter(r=>r.needs_review&&!r.reviewed).length,
+        rev=ROWS.filter(r=>r.reviewed).length,
+        usable=ROWS.filter(r=>!r.needs_review||r.reviewed).length,
+        papers=new Set(ROWS.map(r=>r.source)).size;
+  const S=$("#stats");S.textContent="";
+  [["الأوراق",papers],["السجلّات",n],["تنتظر المراجعة",need],["مراجَعة",rev],["صالحة للنمذجة",usable]]
+    .forEach(([lbl,v])=>{const d=el("div");d.appendChild(el("b",null,String(v)));
+      d.appendChild(el("span",null,lbl));S.appendChild(d);});
+  const fc={};ROWS.forEach(r=>r.flags.forEach(f=>{const k=f.split(":")[0];fc[k]=(fc[k]||0)+1;}));
+  barList("#flags",Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,12),n);
+  const tc={};ROWS.forEach(r=>{const k=r.size_technique||"unknown";tc[k]=(tc[k]||0)+1;});
+  barList("#techs",Object.entries(tc).sort((a,b)=>b[1]-a[1]),n);
+  const oc={};ROWS.forEach(r=>{const k=(r.organism||"?")+" · "+(r.gram||"?");oc[k]=(oc[k]||0)+1;});
+  barList("#orgs",Object.entries(oc).sort((a,b)=>b[1]-a[1]).slice(0,15),n);
+}
+function renderAll(){renderTable();renderReport();}
+
+/* --------------------------------------------------------------- csv */
+function csv(rows){
+  const cols=FIELDS.map(f=>f[0]).concat(["size_nm","outcome_ug","ic50_ug","si","conv","flags","reviewed","source"]);
+  const esc=v=>{if(v===null||v===undefined)return"";
+    const s=Array.isArray(v)?v.join(";"):String(v);
+    return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  return "\ufeff"+[cols.join(",")].concat(rows.map(r=>cols.map(c=>esc(r[c])).join(","))).join("\n");
+}
+function download(rows,name){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv(rows)],{type:"text/csv"}));a.download=name;a.click();
+}
+
+/* --------------------------------------------------------------- wire */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");$("#p-"+b.dataset.p).classList.add("on");
+});
+const drop=$("#drop"),fi=$("#file");
+drop.onclick=()=>fi.click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("hot");};
+drop.ondragleave=()=>drop.classList.remove("hot");
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("hot");pick([...e.dataTransfer.files]);};
+fi.onchange=()=>pick([...fi.files]);
+function pick(list){
+  FILES=list.filter(f=>/\.(pdf|txt)$/i.test(f.name));
+  $("#picked").textContent=FILES.length?FILES.length+" ملف: "+FILES.map(f=>f.name).join("، "):"";
+  $("#run").disabled=!FILES.length;
+}
+$("#run").onclick=runAll;
+$("#demo").onclick=()=>{
+  const t=`Green synthesis of silver nanoparticles and their antibacterial activity
+doi 10.1016/j.demo.2024.00123
+Journal of Nanomaterials Research, 2024
+Abstract: Silver nanoparticles (AgNPs) were synthesised by a green route using plant extract.
+Transmission electron microscopy showed a mean particle size of 18.4 nm.
+The hydrodynamic diameter measured by DLS was 46 nm.
+Materials and Methods: Antibacterial activity was assessed by broth microdilution in
+Mueller-Hinton broth with an inoculum of 5x10^5 CFU/mL and an exposure time of 24 h.
+Results: Escherichia coli ATCC 25922 showed a MIC of 32 ug/mL and an MBC of 64 ug/mL.
+Staphylococcus aureus ATCC 25923 showed a MIC of 64 ug/mL.
+Cytotoxicity against HaCaT cells gave an IC50 of 180 ug/mL.`;
+  FILES=[{name:"paper_demo.txt",__demo:t}];
+  $("#picked").textContent="ورقة تجريبية";$("#run").disabled=false;runAll();
+};
+$("#onlyflag").onchange=renderTable;
+$("#exp").onclick=()=>download(ROWS.filter(r=>!r.needs_review||r.reviewed),"qiyas_clean.csv");
+$("#expall").onclick=()=>download(ROWS,"qiyas_all.csv");
+$("#clear").onclick=()=>{
+  if(!confirm("مسح كلّ السجلّات؟"))return;
+  ROWS=[];saveLocal();renderAll();
+};
+
+/* ------------------------------------------------------------- startup */
+const BULLET=String.fromCharCode(8226);
+function keyState(){
+  const k=localStorage.getItem(KEYKEY)||"";
+  document.querySelector("#keystate").textContent=k?"محفوظ":"لا مفتاح بعد";
+  document.querySelector("#key").value=k?BULLET.repeat(12):"";
+}
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.onchange=()=>{
+  const ai=document.querySelector('input[name="mode"]:checked').value==="ai";
+  document.querySelector("#keybox").classList.toggle("hide",!ai);
+  hideErr();
+});
+document.querySelector("#savekey").onclick=()=>{
+  const v=document.querySelector("#key").value.trim();
+  if(!v||v.indexOf(BULLET)===0)return;
+  localStorage.setItem(KEYKEY,v);keyState();hideErr();
+};
+document.querySelector("#forgetkey").onclick=()=>{localStorage.removeItem(KEYKEY);keyState();};
+keyState();
+ROWS=loadLocal();renderAll();
+</script>
+</body>
+</html>
