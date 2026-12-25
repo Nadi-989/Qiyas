@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qiyas — قياس</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/logo-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15314f">
+<meta name="description" content="Comparable data from nanoparticle papers — أرقامٌ قابلة للمقارنة من أوراق الجسيمات النانوية">
+<meta property="og:title" content="Qiyas — قياس">
+<meta property="og:description" content="Comparable data from nanoparticle papers">
+<meta property="og:image" content="assets/logo-512.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{
@@ -15,7 +24,7 @@ body{margin:0;font-family:"Segoe UI","Noto Naskh Arabic",system-ui,sans-serif;
      background:var(--bg);color:#16202b;line-height:1.75;font-size:15px}
 header{background:var(--navy);color:#fff;padding:16px 22px}
 .brand{display:flex;align-items:center;gap:14px;max-width:1500px;margin:0 auto}
-.brand .mark{flex:0 0 auto}
+.brand .mark{flex:0 0 auto;display:block;border-radius:10px}
 header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.4px;direction:ltr;text-align:right}
 header h1 .ar{font-size:17px;color:#b9c8d8;font-weight:400;margin-right:8px}
 header p{margin:4px 0 0;font-size:13px;color:#b9c8d8}
@@ -77,14 +86,7 @@ td input:focus,td select:focus{outline:2px solid #bcd3ea;border-color:var(--navy
 
 <header>
   <div class="brand">
-    <svg class="mark" viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="21.5" stroke="#8fa8c2" stroke-width="1"/>
-      <circle cx="24" cy="24" r="6" fill="#fff"/>
-      <circle cx="24" cy="10.2" r="3.1" fill="#dbe6f2"/><circle cx="36" cy="17.1" r="3.1" fill="#dbe6f2"/>
-      <circle cx="36" cy="30.9" r="3.1" fill="#dbe6f2"/><circle cx="24" cy="37.8" r="3.1" fill="#dbe6f2"/>
-      <circle cx="12" cy="30.9" r="3.1" fill="#dbe6f2"/><circle cx="12" cy="17.1" r="3.1" fill="#dbe6f2"/>
-      <path d="M24 10.2 36 17.1 36 30.9 24 37.8 12 30.9 12 17.1Z" stroke="#8fa8c2" stroke-width="0.9"/>
-    </svg>
+    <img class="mark" src="assets/logo-192.png" width="44" height="44" alt="">
     <div>
       <h1>Qiyas <span class="ar">قياس</span></h1>
       <p>أرقامٌ قابلة للمقارنة من أوراق الجسيمات النانوية — تُقرأ في متصفّحك، وتراجعها أنت</p>
