@@ -77,7 +77,7 @@
 ## النشر على GitHub Pages
 
 ارفع هذا المستودع إلى GitHub، ثمّ:
-**Settings ← Pages ← Source: Deploy from a branch ← `main` / `/docs`**
+**Settings ← Pages ← Source: Deploy from a branch ← `main` / `(root)`**
 
 ملفّات ثابتة فقط: بلا خادم، وبلا بناء، وبلا كلفة تشغيل.
 

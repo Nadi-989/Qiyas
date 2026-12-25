@@ -5,7 +5,7 @@ The tool is named for what it is for.
 
 **Turn a pile of nanoparticle papers into one comparable dataset.**
 
-Open the tool → **https://USERNAME.github.io/qiyas/** ← (replace after deploying)
+Open the tool → **https://nadi-989.github.io/Qiyas/**
 
 No install. No account. No API key required.
 
@@ -135,8 +135,8 @@ python run.py report
 ## Deploying your own copy
 
 1. Fork or upload this repository to GitHub.
-2. **Settings → Pages → Source: Deploy from a branch → `main` / `/docs`.**
-3. Your copy is live at `https://USERNAME.github.io/qiyas/` within a minute.
+2. **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`.**
+3. Your copy is live at `https://USERNAME.github.io/REPO/` within a minute.
 
 Static files only. No server, no build step, no running costs.
 
